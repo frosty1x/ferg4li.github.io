@@ -6,7 +6,7 @@ function getPosts() {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
     return data ? JSON.parse(data) : [];
-  } catch {
+  } catch (err) {
     return [];
   }
 }
@@ -63,7 +63,7 @@ function renderMarkdown(text) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-  // Code blocks (```)
+  // Code blocks (```) - run before other block-level replacements
   html = html.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
 
   // Inline code
@@ -177,7 +177,7 @@ function renderPosts() {
     container.innerHTML = `
       <div>
         <p>No posts yet.</p>
-        <a href="post.html">Create Post</a>
+        <a href="post/index.html">Create Post</a>
       </div>
     `;
     return;
